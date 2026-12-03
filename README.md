@@ -103,18 +103,21 @@ See [presentation choices](references/presentation.md) and
 
 [Watch](https://github.com/Enerbonn/watch) adapts review(er)'s timestamp matching for general video tasks and detail-sensitive follow-up questions. [AVC](https://github.com/Enerbonn/AVC) can provide paired timed speech and visual exports for either skill.
 
-## Partner: TransVision
+## Partner: AVC
 
-[TransVision](https://github.com/Enerbonn/TransVision) turns a recording's visual
-content into timestamped frame PDFs, PNGs and optional OCR text. **review(er)**
-uses those exports to support learning and build the reviewer. It also works
-with ordinary notes, slides, documents and transcripts without TransVision.
+[AVC](https://github.com/Enerbonn/AVC) — Audio Visual Context — turns a recording
+into the context an AI can follow: a timestamped **SRT** transcript, **visual
+PDFs** whose page captions keep the source time, **OCR** text of the frames, and
+a **SOURCES.md** guide for each recording. **review(er)** uses those exports to
+support learning and build the reviewer. It also works with ordinary notes,
+slides, documents and transcripts without AVC.
 
-Pair a separate **SRT audio transcript** with TransVision's **timestamped PDF
-parts or visual transcript**. Export SRT from your audio transcription app and
-enable **PDF timestamps** in TransVision. **VTT works equally well**; the skill's
-extractor preserves cue times in both formats. Plain TXT remains usable, but if
-it has no timestamps, matching speech to visuals depends on topic and context.
+Give **review(er)** one recording's SRT transcript, all of its visual PDF parts
+and its SOURCES.md. Run AVC locally to preview a clip, or send a batch to
+Kaggle/Colab and import `learning-results.zip` back into the matching AVC job.
+**VTT works equally well**; the skill's extractor preserves cue times in both
+formats. Plain TXT remains usable, but if it has no timestamps, matching speech
+to visuals depends on topic and context.
 Use the same recording start point and report any trimming or clock offset;
 never invent timestamps for untimed text.
 
@@ -123,21 +126,30 @@ unclear, the agent can check nearby frames and notes instead of guessing. It
 maps sources initially, then retrieves relevant evidence rather than rereading
 every source on every turn.
 
-TransVision splits PDFs into parts of at most 100 pages by default. For example,
-250 exported frames from `10-11-2026.mp4` produce:
+AVC names a PDF after the source video and splits an over-limit export into
+parts of at most 100 pages. For example, 250 selected frames from
+`class-recording.mp4` produce:
 
 ```text
-10-11-2026_01.pdf   100 pages
-10-11-2026_02.pdf   100 pages
-10-11-2026_03.pdf    50 pages
+class-recording_01.pdf   100 pages
+class-recording_02.pdf   100 pages
+class-recording_03.pdf    50 pages
 ```
 
-At 100 pages or fewer, the PDF keeps the video's base name. The skill follows
-part order, timestamps and `pages.json` when supplied. Renamed files are fine.
+At 100 pages or fewer the PDF keeps the video's base name. `pages.json` and an
+intermediate master PDF stay in the export folder. The skill follows part order,
+timestamps and `pages.json` when supplied. Renamed files are fine.
+
 Give the agent the export folder or complete PDF parts when possible;
 `AI_UPLOAD.zip` includes only flagged images, not every selected frame. OCR is a
-draft, especially for mathematics, code and handwriting. The skill does not run
-TransVision, transcribe audio, or automatically upload materials.
+draft, especially for mathematics, code and handwriting; the PDF pages stay
+the evidence. The skill does not run AVC, transcribe audio, or upload
+recordings.
+
+AVC's visual extraction grew out of
+[TransVision](https://github.com/Enerbonn/TransVision), an earlier standalone
+tool of mine. You no longer need it separately: AVC produces the speech,
+visuals, OCR and source guide in one pipeline.
 
 If your lesson includes **SOURCES.md** or a source-index README, supply it too.
 The agent uses it to identify notes, speech transcripts, visual parts and related
@@ -175,7 +187,7 @@ and invocation syntax may differ.
 
 Example:
 
-> Use $reviewer-building in Review mode with these TransVision PDF parts and my
+> Use $reviewer-building in Review mode with these AVC visual PDF parts and my
 > SRT audio transcript from the same recording. I am studying linear algebra for computer science and AI
 > automation. Save notes and progress in my linear-algebra folder.
 
@@ -192,7 +204,7 @@ can read uploaded files, along with the materials you want to study:
 
 - Lecture notes or a document/PDF.
 - An audio transcript, preferably timestamped SRT or VTT; TXT works too.
-- TransVision visual transcripts, frame images or timestamped PDF parts.
+- AVC visual PDFs, selected frame images or its OCR text.
 - Slides/PPTX, if supported by your chat; otherwise export the slides to PDF.
 
 Use whichever sources you have: notes, audio, visuals, or a combination. Having
@@ -274,9 +286,9 @@ the agent must actually view and assess them. Learner feedback is welcome throug
 ## Credit and license
 
 Created by **Irvin John J. Parulan**. Source: [Enerbonn/review-er](https://github.com/Enerbonn/review-er).
-Partner: [Enerbonn/TransVision](https://github.com/Enerbonn/TransVision).
+Partner: [Enerbonn/AVC](https://github.com/Enerbonn/AVC).
 
 The skill and bundled template use the [MIT license](LICENSE), including
 commercial use. Retain copyright and license notices in copies or substantial
 portions; creator and repository attribution is appreciated. This does not grant
-rights to imported lecture materials, third-party assets, or TransVision itself.
+rights to imported lecture materials, third-party assets, or AVC itself.

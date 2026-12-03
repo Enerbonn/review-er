@@ -86,7 +86,7 @@ Subtitle cue times are retained so statements can be traced to the recording;
 caption markup is removed. Keep the original alongside the extraction. Do not
 overwrite it or a corrected transcript. Unsupported formats fail explicitly.
 
-For pairing spoken explanations with TransVision, recommend an SRT audio export
+For pairing spoken explanations with AVC exports, recommend an SRT audio export
 and timestamped visual PDF parts from the same recording. VTT is equally supported.
 Prefer a supplied timed transcript over an untimed copy when tracing evidence;
 check matching start points and any trimming or clock offset. Plain TXT remains
@@ -94,11 +94,14 @@ valid input, but if it lacks timestamps, align by topic/context and record that
 precise time alignment is unavailable. Never invent cue times or require the
 learner to regenerate a transcript before using otherwise adequate materials.
 
-## TransVision exports (formerly FrameRead)
+## AVC exports
 
-TransVision produces a *visual* transcript from selected frames. It does not provide
-the instructor's spoken explanation. If an audio transcript is supplied separately,
-align it by timestamp; otherwise state the limits of visual-only coverage.
+AVC (Audio Visual Context) produces a *visual* transcript from selected frames, and
+can produce an SRT speech transcript for the same recording. The visual export on
+its own does not provide the instructor's spoken explanation. If an audio transcript
+is supplied separately, align it by timestamp; otherwise state the limits of
+visual-only coverage. AVC's visual extraction grew out of the earlier standalone
+TransVision tool, so older TransVision or FrameRead exports keep the same layout.
 
 Read a supplied export folder in this order:
 
@@ -124,10 +127,10 @@ against the attached frame, label unresolved parts, and do not fill missing spok
 content with an invented lecture narrative. Ask for a full export or missing image
 only when the absent evidence matters to the current section.
 
-## PDFs, including TransVision frame pages
+## PDFs, including AVC frame pages
 
 Use available PDF text extraction and page rendering. A scanned page can have no
-text; a TransVision/older FrameRead frame PDF can have selectable timestamp headers
+text; an AVC/older TransVision frame PDF can have selectable timestamp headers
 while the instructional body is entirely raster images. Headers alone are not
 evidence that the page was read. Render and visually inspect diagram-heavy,
 image-only, or suspicious pages and record remaining unreadable content.
@@ -138,7 +141,7 @@ when timestamps were disabled on the pages. No helper in this skill performs OCR
 or audio transcription. Use the host's available tools without assuming a
 particular PDF-reader API or a preinstalled Python PDF library.
 
-Current TransVision PDF parts use the video name, with numbered suffixes for split
+Current AVC PDF parts use the video name, with numbered suffixes for split
 exports. Each page represents a selected frame; AI-flagged copies may be in
 `AI-marked/`. Use captions and `pages.json` to trace across parts. PDF-only exports
 may have no OCR text; read the actual frames. Highlighted/AI-flagged frames need
